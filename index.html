@@ -12,16 +12,15 @@
       --bg-input: #081024;
       --gold-100: #fef3c7;
       --gold-300: #f3dc9b;
-      --gold-400: #dfb961;
-      --gold-500: #c59b3c;
+      --gold-400: #fbbf24;
+      --gold-500: #f59e0b;
       --crimson-400: #f87171;
-      --crimson-700: #991b1b;
       --sky-300: #7dd3fc;
       --emerald-300: #6ee7b7;
       --text-main: #edf2f7;
       --text-sub: #94a3b8;
-      --border-subtle: rgba(148, 163, 184, 0.25);
-      --border-gold: rgba(223, 185, 97, 0.48);
+      --border-subtle: rgba(148, 163, 184, 0.28);
+      --border-gold: rgba(245, 158, 11, 0.5);
       --radius-md: 10px;
       --radius-lg: 14px;
     }
@@ -33,7 +32,7 @@
       background-color: var(--bg-deep);
       background-image:
         radial-gradient(circle at 50% 0%, rgba(30, 58, 138, 0.36), transparent 58%),
-        radial-gradient(circle at 85% 92%, rgba(197, 155, 60, 0.14), transparent 46%);
+        radial-gradient(circle at 85% 92%, rgba(245, 158, 11, 0.14), transparent 46%);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.5;
@@ -57,13 +56,13 @@
       background: linear-gradient(180deg, rgba(17, 29, 62, 0.96) 0%, rgba(10, 18, 40, 0.98) 100%);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-lg);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(223, 185, 97, 0.06);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(245, 158, 11, 0.06);
       padding: 15px;
     }
 
     .sub-box {
-      background: rgba(6, 11, 25, 0.65);
-      border: 1px solid rgba(223, 185, 97, 0.24);
+      background: rgba(6, 11, 25, 0.68);
+      border: 1px solid rgba(245, 158, 11, 0.24);
       border-radius: var(--radius-md);
       padding: 12px;
     }
@@ -74,12 +73,13 @@
       border: none;
       background: none;
       color: inherit;
-      transition: transform 0.12s ease, filter 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, filter 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
     button:disabled {
-      opacity: 0.38;
+      opacity: 0.35;
       cursor: not-allowed;
       transform: none !important;
+      box-shadow: none !important;
     }
 
     .btn {
@@ -90,53 +90,62 @@
       padding: 9px 14px;
       border-radius: var(--radius-md);
       font-size: 0.84rem;
-      font-weight: 600;
-      background: linear-gradient(180deg, #1d3369 0%, #101d3f 100%);
-      border: 1px solid rgba(223, 185, 97, 0.55);
-      color: var(--gold-100);
+      font-weight: 700;
+      background: linear-gradient(180deg, #1b2f61 0%, #0f1c3d 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.4);
+      color: #e2e8f0;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
     .btn:hover:not(:disabled) {
       filter: brightness(1.15);
-      border-color: var(--gold-300);
+      border-color: var(--gold-400);
       transform: translateY(-1px);
     }
 
     .btn-gold {
-      background: linear-gradient(180deg, #e5c36c 0%, #a57a23 100%);
-      border: 1px solid #fef3c7;
-      color: #091125;
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      border: 2px solid #fef3c7;
+      color: #0f172a;
       font-weight: 800;
-      box-shadow: 0 4px 16px rgba(197, 155, 60, 0.4);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.5), 0 4px 12px rgba(0, 0, 0, 0.4);
     }
     .btn-gold:hover:not(:disabled) {
-      filter: brightness(1.08);
+      filter: brightness(1.06);
       transform: translateY(-1px);
     }
 
     .btn-crimson {
-      background: linear-gradient(180deg, #8f1d1d 0%, #4b0b0b 100%);
-      border: 1px solid rgba(248, 113, 113, 0.7);
+      background: linear-gradient(180deg, #991b1b 0%, #5c0f0f 100%);
+      border: 1.5px solid rgba(248, 113, 113, 0.75);
       color: #fee2e2;
     }
 
-    .btn-sm { padding: 6px 10px; font-size: 0.75rem; }
+    .btn-sm { padding: 7px 11px; font-size: 0.76rem; }
     .btn-lg { padding: 13px 24px; font-size: 1rem; border-radius: 12px; }
 
-    .toggle-btn {
-      padding: 6px 12px;
+    /* ===== 高コントラスト選択中スタイル（統一） ===== */
+    .toggle-btn,
+    .pill-btn {
+      padding: 8px 10px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      border: 1px solid var(--border-subtle);
-      background: #0f172a;
+      text-align: center;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
       color: var(--text-sub);
     }
-    .toggle-btn.active {
-      background: rgba(223, 185, 97, 0.22);
-      border-color: var(--gold-300);
-      color: var(--gold-100);
-      box-shadow: 0 0 10px rgba(223, 185, 97, 0.22);
+    .pill-btn { flex: 1 1 38px; min-width: 38px; }
+
+    .toggle-btn.active,
+    .pill-btn.active,
+    .btn.selected,
+    .btn.active {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%) !important;
+      border: 2px solid #fef3c7 !important;
+      color: #0f172a !important;
+      font-weight: 900 !important;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45) !important;
     }
 
     .setup-header {
@@ -146,14 +155,14 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
-      border-bottom: 1px solid rgba(223, 185, 97, 0.25);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
       padding-bottom: 14px;
     }
     .title-main {
       font-size: clamp(1.35rem, 3.6vw, 2.15rem);
       font-weight: 800;
       letter-spacing: 0.06em;
-      background: linear-gradient(180deg, #fef3c7 0%, #dfb961 65%, #b88728 100%);
+      background: linear-gradient(180deg, #fef3c7 0%, #fbbf24 65%, #d97706 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -170,7 +179,7 @@
       gap: 8px;
       margin-bottom: 10px;
       padding-bottom: 6px;
-      border-bottom: 1px solid rgba(223, 185, 97, 0.2);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.2);
     }
 
     .settings-grid {
@@ -180,23 +189,6 @@
     }
 
     .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill-btn {
-      flex: 1 1 38px;
-      min-width: 38px;
-      padding: 8px 6px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-align: center;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-sub);
-    }
-    .pill-btn.active {
-      background: rgba(223, 185, 97, 0.22);
-      border-color: var(--gold-300);
-      color: var(--gold-100);
-    }
 
     .card-grid {
       display: grid;
@@ -211,25 +203,41 @@
       text-align: left;
       padding: 10px;
       border-radius: var(--radius-md);
-      background: linear-gradient(180deg, rgba(18, 31, 66, 0.85) 0%, rgba(9, 17, 37, 0.94) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: linear-gradient(180deg, rgba(18, 31, 66, 0.88) 0%, rgba(9, 17, 37, 0.95) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .select-card:hover { border-color: rgba(223, 185, 97, 0.7); }
+    .select-card:hover { border-color: rgba(251, 191, 36, 0.75); }
+    .select-card .card-name { color: #fef3c7; }
+    .select-card .card-stat { color: #f3dc9b; }
+    .select-card .card-skill { color: #7dd3fc; }
+    .select-card .card-desc { color: #cbd5e1; }
+
     .select-card.active {
-      border-color: #fde68a;
-      background: linear-gradient(180deg, rgba(66, 50, 16, 0.72) 0%, rgba(22, 33, 66, 0.96) 100%);
-      box-shadow: 0 0 0 1.5px rgba(253, 230, 138, 0.5), 0 4px 14px rgba(197, 155, 60, 0.25);
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%) !important;
+      border: 2.5px solid #fef3c7 !important;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.7), 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+      transform: translateY(-1px);
+    }
+    .select-card.active .card-name,
+    .select-card.active .card-stat,
+    .select-card.active .card-skill,
+    .select-card.active .card-desc {
+      color: #0f172a !important;
+    }
+    .select-card.active .card-skill {
+      font-weight: 800;
     }
 
     .dot {
       display: inline-block;
-      width: 10px;
-      height: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       flex-shrink: 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
     }
 
     .game-header {
@@ -251,19 +259,19 @@
       font-weight: 700;
     }
     .badge-gold {
-      background: rgba(223, 185, 97, 0.16);
-      border: 1px solid rgba(223, 185, 97, 0.55);
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.6);
       color: var(--gold-300);
     }
     .badge-indigo {
-      background: rgba(49, 46, 129, 0.6);
+      background: rgba(49, 46, 129, 0.65);
       border: 1px solid rgba(129, 140, 248, 0.55);
       color: #c7d2fe;
     }
 
     .game-layout {
       display: grid;
-      grid-template-columns: 1.35fr 1fr;
+      grid-template-columns: 1.38fr 1fr;
       gap: 12px;
     }
     @media (max-width: 900px) {
@@ -273,8 +281,8 @@
     .col-stack { display: flex; flex-direction: column; gap: 12px; }
 
     .map-wrap {
-      background: #060b19;
-      border: 1px solid rgba(223, 185, 97, 0.3);
+      background: #050a17;
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
       border-radius: var(--radius-md);
       overflow: hidden;
     }
@@ -286,10 +294,20 @@
     }
 
     @keyframes pulseGold {
-      0%, 100% { filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.6)); }
-      50% { filter: drop-shadow(0 0 12px rgba(250, 204, 21, 1)); }
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.65)); }
+      50% { filter: drop-shadow(0 0 13px rgba(251, 191, 36, 1)); }
+    }
+    @keyframes humanRingPulse {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.16); }
     }
     .map-selectable { cursor: pointer; animation: pulseGold 1.3s infinite ease-in-out; }
+    .map-area-clickable { cursor: pointer; }
+    .human-pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: humanRingPulse 1.4s infinite ease-in-out;
+    }
 
     .stat-grid-4 {
       display: grid;
@@ -298,64 +316,66 @@
       text-align: center;
     }
     .stat-cell {
-      background: rgba(6, 11, 25, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: rgba(6, 11, 25, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       border-radius: 8px;
       padding: 6px 4px;
     }
 
     .np-card {
       background: linear-gradient(180deg, #12234d 0%, #091228 100%);
-      border: 1.5px solid var(--gold-500);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 9px 10px;
       text-align: left;
     }
+    .np-card .np-title { color: #fef3c7; }
+    .np-card .np-cost { color: #f3dc9b; }
+    .np-card .np-type { color: #7dd3fc; }
+    .np-card .np-desc { color: #cbd5e1; }
+
     .np-card.selected {
-      border-color: #fde68a;
-      box-shadow: 0 0 0 2px rgba(253, 230, 138, 0.6), 0 0 14px rgba(223, 185, 97, 0.4);
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%) !important;
+      border: 2.5px solid #fef3c7 !important;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.75) !important;
+    }
+    .np-card.selected .np-title,
+    .np-card.selected .np-cost,
+    .np-card.selected .np-type,
+    .np-card.selected .np-desc {
+      color: #0f172a !important;
     }
 
     .die-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 9px;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 1.2rem;
-      border: 1.5px solid rgba(223, 185, 97, 0.65);
-      background: linear-gradient(145deg, #1a2d5c, #0c1630);
-      color: var(--gold-300);
-    }
-    .die-box.active-die {
-      border-color: #fde047;
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
-      background: linear-gradient(145deg, #5e4410, #2b1d05);
-      color: #fef08a;
-    }
-    .die-box.used-die {
-      opacity: 0.4;
-      border-color: rgba(148, 163, 184, 0.3);
-      background: #0f172a;
-      color: #64748b;
+      font-weight: 900;
+      font-size: 1.35rem;
+      border: 2px solid #fef3c7;
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #0f172a;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.55);
     }
     .die-box.hit {
-      border-color: #fde047;
-      background: linear-gradient(145deg, #855e13, #4a3206);
-      color: #fef08a;
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+      border-color: #fef3c7;
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #0f172a;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.55);
     }
     .die-box.miss {
-      border-color: rgba(148, 163, 184, 0.3);
+      border-color: rgba(148, 163, 184, 0.35);
       background: #0f172a;
       color: #64748b;
+      box-shadow: none;
     }
 
     .scroll-box { overflow-y: auto; padding-right: 4px; }
     .scroll-box::-webkit-scrollbar { width: 6px; }
-    .scroll-box::-webkit-scrollbar-thumb { background: rgba(197, 155, 60, 0.45); border-radius: 99px; }
+    .scroll-box::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.45); border-radius: 99px; }
 
     .modal-overlay {
       position: fixed;
@@ -387,14 +407,14 @@
     .bar-fill {
       height: 100%;
       border-radius: 99px;
-      background: linear-gradient(90deg, #b45309, #eab308, #fef08a);
+      background: linear-gradient(90deg, #b45309, #f59e0b, #fef08a);
     }
 
     select, input[type="number"] {
       width: 100%;
       background: var(--bg-input);
       color: var(--text-main);
-      border: 1px solid rgba(223, 185, 97, 0.38);
+      border: 1px solid rgba(245, 158, 11, 0.42);
       border-radius: 8px;
       padding: 7px 9px;
       font-size: 0.8rem;
@@ -408,9 +428,9 @@
     <div class="panel">
       <div class="setup-header">
         <div>
-          <div style="font-size:0.7rem;color:#dfb961;letter-spacing:0.14em;font-weight:700;">FATE BOARD GAME SIMULATOR</div>
+          <div style="font-size:0.7rem;color:#fbbf24;letter-spacing:0.14em;font-weight:700;">FATE BOARD GAME SIMULATOR</div>
           <h1 class="serif title-main">聖杯戦争ボードゲーム</h1>
-          <p class="subtitle">2〜7人用 対CPU対戦＆戦績記録シミュレーター（2D6昼行動・最新バランス版）</p>
+          <p class="subtitle">2〜7人用 対CPUシミュレーター（昼1アクション制：移動 or 1D6・大型駒マップ版）</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" id="openRulesFromSetupBtn" class="btn">ルール・カード一覧</button>
@@ -447,7 +467,7 @@
           <span class="serif">サーヴァント選択</span>
           <div style="display:flex;align-items:center;gap:8px;">
             <span id="selectedServantLabel" style="font-size:0.76rem;color:#fef3c7;">選択中: ランダム</span>
-            <button type="button" id="randomServantBtn" class="btn btn-sm">ランダム選択</button>
+            <button type="button" id="randomServantBtn" class="btn btn-sm active">ランダム選択</button>
           </div>
         </div>
         <div id="servantCardGrid" class="card-grid"></div>
@@ -459,7 +479,7 @@
           <span class="serif">マスター選択</span>
           <div style="display:flex;align-items:center;gap:8px;">
             <span id="selectedMasterLabel" style="font-size:0.76rem;color:#fef3c7;">選択中: ランダム</span>
-            <button type="button" id="randomMasterBtn" class="btn btn-sm">ランダム選択</button>
+            <button type="button" id="randomMasterBtn" class="btn btn-sm active">ランダム選択</button>
           </div>
         </div>
         <div id="masterCardGrid" class="card-grid"></div>
@@ -494,19 +514,21 @@
       <div class="col-stack">
         <div class="panel" style="padding:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-            <span class="serif" style="font-size:0.9rem;font-weight:700;color:var(--gold-300);">冬木市マップ（全8エリア）</span>
+            <span class="serif" style="font-size:0.9rem;font-weight:700;color:var(--gold-300);">冬木市マップ（全8エリア・タップで滞在者詳細）</span>
             <div style="display:flex;gap:10px;font-size:0.7rem;color:var(--text-sub);flex-wrap:wrap;">
-              <span><span class="dot" style="background:#f59e0b;margin-right:3px;"></span>大霊地(占有+2/撃破+1)</span>
-              <span><span class="dot" style="background:#38bdf8;margin-right:3px;"></span>霊地(占有+1)</span>
+              <span><span class="dot" style="background:#f59e0b;margin-right:3px;"></span>大霊地(+2/撃破+1)</span>
+              <span><span class="dot" style="background:#38bdf8;margin-right:3px;"></span>霊地(+1)</span>
               <span><span class="dot" style="background:#94a3b8;margin-right:3px;"></span>要衝/市街地</span>
             </div>
           </div>
           <div class="map-wrap">
-            <svg id="fuyukiMapSvg" viewBox="0 0 720 450"></svg>
+            <svg id="fuyukiMapSvg" viewBox="0 0 740 490"></svg>
           </div>
+          <!-- エリア滞在者インスペクター -->
+          <div id="areaInspectorBox" class="sub-box hidden" style="margin-top:8px;padding:9px 11px;font-size:0.76rem;"></div>
         </div>
 
-        <div class="panel" style="min-height:165px;">
+        <div class="panel" style="min-height:170px;">
           <div id="actionPromptTitle" class="serif" style="font-size:0.95rem;font-weight:700;color:#fde68a;margin-bottom:8px;">準備中...</div>
           <div id="actionPromptBody" style="font-size:0.84rem;"></div>
         </div>
@@ -551,11 +573,13 @@
         <div>
           <strong style="color:var(--gold-300);">■ コア・ルール</strong>
           <ul style="margin-top:4px;padding-left:18px;color:var(--text-sub);">
-            <li><strong>勝利条件</strong>：7日間制・臨界値上限なし（サドンデスなし）。他プレイヤー全滅、または7日目終了時の臨界値最多陣営が勝利（同点時：撃破数 → 残HP）。</li>
-            <li><strong>昼フェイズ（2D6）</strong>：ダイスを2個振り、出た2つの出目に応じて行動を2回実行。1-2 移動 ／ 3-4 魔力供給（HP+1・魔力+2・臨界値+1）／ 5 奇襲 ／ 6 宝具探索。</li>
+            <li><strong>勝利条件</strong>：7日間制・臨界値レース（サドンデスなし）。他プレイヤー全滅、または7日目終了時の臨界値最多陣営が勝利（同点時：撃破数 → 残HP）。</li>
+            <li><strong>昼フェイズ（1アクション制）</strong>：毎ターン<strong>「移動」</strong>か<strong>「1D6を振る」</strong>のどちらか1つを選択。<br>
+              ・<strong>移動</strong>：隣接エリア（ライダーは最大2エリア先）へ移動。<br>
+              ・<strong>1D6</strong>：<strong>1〜3 魔力供給</strong>（HP+1・魔力+2・臨界値+1）／ <strong>4〜5 奇襲</strong>（隣接エリアの敵へ移動＆即戦闘。対象がいなければ通常移動または待機）／ <strong>6 宝具探索</strong>。</li>
             <li><strong>夜フェイズ（戦闘）</strong>：同エリアの敵へ攻撃（6面ダイス4〜6でヒット、ヒット差＝ダメージ）。魔力放出（魔力1でD+1）。</li>
             <li><strong>魔力防御</strong>：2ダメージ以上受ける際、魔力1消費で1点軽減（1戦闘1回、最低1残る、確定・軽減無視不可）。</li>
-            <li><strong>令呪（計3画）</strong>：昼はダイス1つの出目を任意(1〜6)に変更。戦闘時は1戦闘1回、全振り直し＋<strong>ヒット数+1</strong>。</li>
+            <li><strong>令呪（計3画）</strong>：昼は1D6の出目を任意(1〜6)に変更。戦闘時は1戦闘1回、全振り直し＋<strong>ヒット数+1</strong>。</li>
             <li><strong>撃破報酬</strong>：プレイヤー撃破 <strong>+2</strong>（柳洞寺 <strong>+3</strong>）／NPC撃破 <strong>+1</strong>（柳洞寺 <strong>+2</strong>）。※代行者はさらに+1。</li>
           </ul>
         </div>
@@ -672,36 +696,36 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. 確定マスターデータ（厳守）
   // =========================================================================
 
-  // 冬木市8エリアマップ
+  // 冬木市8エリアマップ（大型駒が見やすいゆとりある座標設計）
   const AREAS = [
-    { id: 'ryudo',    name: '柳洞寺',           short: '柳洞寺',   type: 'grand', soloPts: 2, x: 250, y: 60,  neighbors: ['mansion', 'forest', 'bridge'] },
-    { id: 'mansion',  name: '魔術師の屋敷',     short: '屋敷',     type: 'ley',   soloPts: 1, x: 105, y: 170, neighbors: ['ryudo', 'forest', 'school'] },
-    { id: 'forest',   name: 'アインツベルンの森', short: '森',       type: 'ley',   soloPts: 1, x: 520, y: 68,  neighbors: ['ryudo', 'mansion', 'port'] },
-    { id: 'port',     name: '港湾倉庫街',       short: '港湾',     type: 'ley',   soloPts: 1, x: 600, y: 210, neighbors: ['church', 'forest', 'bridge'] },
-    { id: 'bridge',   name: '冬木大橋',         short: '冬木大橋', type: 'hub',   soloPts: 0, x: 360, y: 225, neighbors: ['ryudo', 'church', 'school', 'shinto', 'port'] },
-    { id: 'school',   name: '穂群原学園',       short: '学園',     type: 'city',  soloPts: 0, x: 155, y: 345, neighbors: ['mansion', 'bridge', 'shinto'] },
-    { id: 'shinto',   name: '新都商業地区',     short: '新都',     type: 'city',  soloPts: 0, x: 380, y: 385, neighbors: ['church', 'bridge', 'school'] },
-    { id: 'church',   name: '冬木教会',         short: '冬木教会', type: 'ley',   soloPts: 1, x: 575, y: 355, neighbors: ['bridge', 'shinto', 'port'] }
+    { id: 'ryudo',   name: '柳洞寺',           short: '柳洞寺',   type: 'grand', soloPts: 2, x: 255, y: 66,  neighbors: ['mansion', 'forest', 'bridge'] },
+    { id: 'mansion', name: '魔術師の屋敷',     short: '屋敷',     type: 'ley',   soloPts: 1, x: 105, y: 185, neighbors: ['ryudo', 'forest', 'school'] },
+    { id: 'forest',  name: 'アインツベルンの森', short: '森',       type: 'ley',   soloPts: 1, x: 545, y: 74,  neighbors: ['ryudo', 'mansion', 'port'] },
+    { id: 'port',    name: '港湾倉庫街',       short: '港湾',     type: 'ley',   soloPts: 1, x: 625, y: 225, neighbors: ['church', 'forest', 'bridge'] },
+    { id: 'bridge',  name: '冬木大橋',         short: '冬木大橋', type: 'hub',   soloPts: 0, x: 370, y: 235, neighbors: ['ryudo', 'church', 'school', 'shinto', 'port'] },
+    { id: 'school',  name: '穂群原学園',       short: '学園',     type: 'city',  soloPts: 0, x: 155, y: 375, neighbors: ['mansion', 'bridge', 'shinto'] },
+    { id: 'shinto',  name: '新都商業地区',     short: '新都',     type: 'city',  soloPts: 0, x: 385, y: 415, neighbors: ['church', 'bridge', 'school'] },
+    { id: 'church',  name: '冬木教会',         short: '冬木教会', type: 'ley',   soloPts: 1, x: 595, y: 385, neighbors: ['bridge', 'shinto', 'port'] }
   ];
   const AREA_MAP = {};
   AREAS.forEach(a => { AREA_MAP[a.id] = a; });
 
-  // サーヴァント7種（最新バランス調整）
+  // サーヴァント7種（指定カラー＆ステータス）
   const SERVANTS = [
-    { id: 'saber',     name: 'セイバー',     short: '剣', hp: 4, mana: 2, dice: 4, color: '#38bdf8', skill: '対魔力',       desc: '宝具・エリアの直接ダメージを1軽減。宝具の魔力コスト-1（最低0）。' },
-    { id: 'archer',    name: 'アーチャー',   short: '弓', hp: 3, mana: 4, dice: 3, color: '#f87171', skill: '単独行動',     desc: '夜フェイズに隣接エリアの敵へ反撃なしで攻撃可能（戦闘ダイス-1）。' },
-    { id: 'lancer',    name: 'ランサー',     short: '槍', hp: 4, mana: 3, dice: 3, color: '#60a5fa', skill: '矢避けの加護', desc: '自分が攻撃側のとき、または相手の戦闘ダイス数が自身より多いとき、相手のヒット数を1つ減らす（重複せず最大-1）。' },
-    { id: 'rider',     name: 'ライダー',     short: '騎', hp: 3, mana: 4, dice: 3, color: '#c084fc', skill: '騎乗',         desc: '移動および奇襲のとき最大2エリア先を指定可能。現在地から最短2エリア離れた別エリアへ移動したターンは戦闘ダイス+1。' },
-    { id: 'caster',    name: 'キャスター',   short: '術', hp: 3, mana: 5, dice: 2, color: '#818cf8', skill: '陣地作成',     desc: 'そのターン移動しなかった場合、ターン終了時に現在地へ陣地を置く（最大3箇所・離れても消滅しない）。陣地内では戦闘ダイス+1、魔力供給のHP・魔力回復+1（臨界値不可）。' },
-    { id: 'assassin',  name: 'アサシン',     short: '殺', hp: 3, mana: 4, dice: 3, color: '#94a3b8', skill: '気配遮断',     desc: '攻撃された際、戦闘を回避して隣接エリアへ退去可能（回避移動したターンは単独占有ボーナスなし）。HPが満タンでない敵への攻撃時、戦闘ダイス+1。' },
-    { id: 'berserker', name: 'バーサーカー', short: '狂', hp: 5, mana: 0, dice: 5, color: '#fb923c', skill: '狂化',         desc: '昼の魔力供給はHP回復のみ。コスト1以上の行動・宝具はHP1消費で代用可能。' }
+    { id: 'saber',     name: 'セイバー',     short: '剣', hp: 4, mana: 2, dice: 4, color: '#2563eb', stroke: '#93c5fd', skill: '対魔力',       desc: '宝具・エリアの直接ダメージを1軽減。宝具の魔力コスト-1（最低0）。' },
+    { id: 'archer',    name: 'アーチャー',   short: '弓', hp: 3, mana: 3, dice: 3, color: '#dc2626', stroke: '#fca5a5', skill: '単独行動',     desc: '夜フェイズに隣接エリアの敵へ反撃なしで攻撃可能（戦闘ダイス-1）。' },
+    { id: 'lancer',    name: 'ランサー',     short: '槍', hp: 4, mana: 2, dice: 3, color: '#0891b2', stroke: '#67e8f9', skill: '矢避けの加護', desc: '自分が攻撃側のとき、または相手の戦闘ダイス数が自身より多いとき、相手のヒット数を1つ減らす（重複なし）。' },
+    { id: 'rider',     name: 'ライダー',     short: '騎', hp: 3, mana: 3, dice: 3, color: '#9333ea', stroke: '#d8b4fe', skill: '騎乗',         desc: '移動および奇襲で最大2エリア先を指定可能。現在地から最短2エリア離れた別エリアへ移動したターンは戦闘ダイス+1。' },
+    { id: 'caster',    name: 'キャスター',   short: '術', hp: 3, mana: 4, dice: 2, color: '#059669', stroke: '#6ee7b7', skill: '陣地作成',     desc: 'そのターン移動しなかった場合、終了時に現在地へ陣地設置（最大3箇所・消滅しない）。陣地内では戦闘ダイス+1、魔力供給のHP・魔力回復+1（臨界値不可）。' },
+    { id: 'assassin',  name: 'アサシン',     short: '殺', hp: 3, mana: 2, dice: 3, color: '#475569', stroke: '#f8fafc', skill: '気配遮断',     desc: '攻撃された際、戦闘を回避して隣接エリアへ退去可能（回避移動したターンは単独占有ボーナスなし）。HP満タンでない敵への攻撃時、戦闘ダイス+1。' },
+    { id: 'berserker', name: 'バーサーカー', short: '狂', hp: 5, mana: 0, dice: 5, color: '#ea580c', stroke: '#fdba74', skill: '狂化',         desc: '昼の魔力供給はHP回復のみ。コスト1以上の行動・宝具はHP1消費で代用可能。' }
   ];
 
   // マスター7種
   const MASTERS = [
     { id: 'civilian',    name: '一般人',       desc: '初期臨界値+1。ゲーム中1回だけ、HP0になるダメージを受けてもHP1で耐える。' },
-    { id: 'mage',        name: '一般魔術師',   desc: '毎ターン1回、昼の行動ダイス1つの出目を±1変更可能（6への変更は不可）。' },
-    { id: 'noble',       name: '名門魔術師',   desc: '最大魔力+1（初期魔力も+1）。毎ターン1回、昼の行動ダイス1つを振り直し可能。' },
+    { id: 'mage',        name: '一般魔術師',   desc: '毎ターン1回、1D6の出目を±1変更可能（6への変更は不可）。' },
+    { id: 'noble',       name: '名門魔術師',   desc: '最大魔力+1（初期魔力も+1）。毎ターン1回、1D6を振り直し可能。' },
     { id: 'spellcaster', name: '魔術使い',     desc: '敵が魔力放出または宝具を使用した戦闘時、自身の戦闘ダイス+1。' },
     { id: 'heretic',     name: '異端の魔術師', desc: '初期宝具を2枚所持して開始。宝具探索時に2枚見て1枚選択。' },
     { id: 'executor',    name: '代行者',       desc: '昼の魔力供給でHP回復を選んだ際、追加でHP+1（計2回復）。敵撃破時の臨界値報酬+1。' },
@@ -718,7 +742,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'siege',   name: '城塞破りの一撃',   type: '対城宝具', cost: 1, count: 2, desc: '戦闘ダイス+2。勝利時ダメージ+1、同エリアの陣地を破壊。' },
     { id: 'ea',      name: '天地乖離す開闢',   type: '対界宝具', cost: 2, count: 1, desc: '自エリアと隣接1エリアの敵全員に2ダメージ。' },
     { id: 'avalon',  name: 'すべて遠き理想郷', type: '対界宝具', cost: 2, count: 1, desc: '戦闘中の被ダメージをすべて無効化し、HPを2回復。' },
-    { id: 'ubw',     name: '無限の剣製',       type: '固有結界', cost: 2, count: 1, desc: '戦闘中、相手のクラス特性と宝具を無効化し、自身の戦闘ダイス+2。' },
+    { id: 'ubw',     name: '無限の剣製',       type: '固有結界', cost: 2, count: 1, desc: '戦闘中、相手の特性と宝具を無効化し、自分の戦闘ダイス+2。' },
     { id: 'ionioi',  name: '王の軍勢',         type: '固有結界', cost: 2, count: 1, desc: '戦闘ダイス+現在日数（最大+5）。相手のダメージ軽減を無視。' }
   ];
 
@@ -870,10 +894,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 3. 戦績ストレージ（localStorage: fuyuki_grail_war_stats_v3）
+  // 3. 戦績ストレージ（localStorage: fuyuki_grail_war_stats_v4）
   // =========================================================================
 
-  const STORAGE_KEY = 'fuyuki_grail_war_stats_v3';
+  const STORAGE_KEY = 'fuyuki_grail_war_stats_v4';
   let matchRecords = [];
 
   function loadRecords() {
@@ -891,9 +915,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function saveRecordsToStorage() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(matchRecords));
-    } catch (e) {
-      // ignore
-    }
+    } catch (e) {}
     updateSyncStatus();
   }
 
@@ -922,9 +944,7 @@ document.addEventListener('DOMContentLoaded', () => {
         toast.classList.remove('hidden');
         setTimeout(() => toast.classList.add('hidden'), 2400);
       }
-    } catch (e) {
-      // ignore
-    }
+    } catch (e) {}
     document.body.removeChild(ta);
   }
 
@@ -969,13 +989,13 @@ document.addEventListener('DOMContentLoaded', () => {
       card.className = 'select-card' + (config.humanServantId === s.id ? ' active' : '');
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-          <span class="serif" style="font-size:0.86rem;font-weight:700;color:#fef3c7;display:flex;align-items:center;gap:5px;">
+          <span class="serif card-name" style="font-size:0.86rem;font-weight:800;display:flex;align-items:center;gap:5px;">
             <span class="dot" style="background:${s.color};"></span>${s.name}
           </span>
-          <span style="font-size:0.68rem;color:#f3dc9b;font-weight:700;">HP${s.hp}/魔${s.mana}/D${s.dice}</span>
+          <span class="card-stat" style="font-size:0.68rem;font-weight:700;">HP${s.hp}/魔${s.mana}/D${s.dice}</span>
         </div>
-        <div style="font-size:0.7rem;color:#7dd3fc;font-weight:700;">【${s.skill}】</div>
-        <div style="font-size:0.7rem;color:#cbd5e1;line-height:1.35;">${s.desc}</div>
+        <div class="card-skill" style="font-size:0.7rem;font-weight:700;">【${s.skill}】</div>
+        <div class="card-desc" style="font-size:0.7rem;line-height:1.35;">${s.desc}</div>
       `;
       card.addEventListener('click', () => {
         config.humanServantId = s.id;
@@ -985,6 +1005,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const curSv = SERVANTS.find(x => x.id === config.humanServantId);
     document.getElementById('selectedServantLabel').textContent = `選択中: ${curSv ? curSv.name : 'ランダム'}`;
+    document.getElementById('randomServantBtn').classList.toggle('active', config.humanServantId === 'random');
 
     const mGrid = document.getElementById('masterCardGrid');
     mGrid.innerHTML = '';
@@ -993,8 +1014,8 @@ document.addEventListener('DOMContentLoaded', () => {
       card.type = 'button';
       card.className = 'select-card' + (config.humanMasterId === m.id ? ' active' : '');
       card.innerHTML = `
-        <div class="serif" style="font-size:0.86rem;font-weight:700;color:#fef3c7;">${m.name}</div>
-        <div style="font-size:0.7rem;color:#cbd5e1;line-height:1.35;">${m.desc}</div>
+        <div class="serif card-name" style="font-size:0.86rem;font-weight:800;">${m.name}</div>
+        <div class="card-desc" style="font-size:0.7rem;line-height:1.35;">${m.desc}</div>
       `;
       card.addEventListener('click', () => {
         config.humanMasterId = m.id;
@@ -1004,6 +1025,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const curMs = MASTERS.find(x => x.id === config.humanMasterId);
     document.getElementById('selectedMasterLabel').textContent = `選択中: ${curMs ? curMs.name : 'ランダム'}`;
+    document.getElementById('randomMasterBtn').classList.toggle('active', config.humanMasterId === 'random');
   }
 
   function bindAllStaticEvents() {
@@ -1091,7 +1113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('rulesServantTable').innerHTML = SERVANTS.map(s => `
       <div class="sub-box" style="padding:8px;">
         <div style="display:flex;justify-content:space-between;">
-          <strong style="color:#fef3c7;">${s.name}</strong>
+          <strong style="color:#fef3c7;"><span class="dot" style="background:${s.color};margin-right:5px;"></span>${s.name}</strong>
           <span style="font-size:0.7rem;color:#f3dc9b;">HP${s.hp}/魔${s.mana}/D${s.dice}</span>
         </div>
         <div style="font-size:0.7rem;color:#7dd3fc;">【${s.skill}】</div>
@@ -1109,11 +1131,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('rulesNpTable').innerHTML = NP_TEMPLATES.map(np => `
       <div class="np-card">
         <div style="display:flex;justify-content:space-between;gap:4px;margin-bottom:3px;">
-          <strong class="serif" style="color:#fef3c7;font-size:0.82rem;">${np.name}</strong>
-          <span style="font-size:0.68rem;color:#f3dc9b;">コスト${np.cost} / ${np.count}枚</span>
+          <strong class="serif np-title" style="font-size:0.82rem;">${np.name}</strong>
+          <span class="np-cost" style="font-size:0.68rem;">コスト${np.cost} / ${np.count}枚</span>
         </div>
-        <div style="font-size:0.68rem;color:#7dd3fc;">${np.type}</div>
-        <div style="font-size:0.72rem;color:#cbd5e1;margin-top:2px;">${np.desc}</div>
+        <div class="np-type" style="font-size:0.68rem;">${np.type}</div>
+        <div class="np-desc" style="font-size:0.72rem;margin-top:2px;">${np.desc}</div>
       </div>
     `).join('');
   }
@@ -1371,6 +1393,7 @@ document.addEventListener('DOMContentLoaded', () => {
       logs: [],
       selectableAreas: [],
       onAreaSelect: null,
+      inspectedAreaId: null,
       gameOver: false,
       recordSaved: false
     };
@@ -1386,8 +1409,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('setupScreen').classList.add('hidden');
     document.getElementById('gameScreen').classList.remove('hidden');
     document.getElementById('inGameSpeedBtn').textContent = `速度: ${config.fastCpu ? '高速' : '普通'}`;
+    document.getElementById('areaInspectorBox').classList.add('hidden');
 
-    addLog(`聖杯戦争開幕！（${config.playerCount}人戦 / NPC:${npcs.length}体 / 7日間制）`, 'gold');
+    addLog(`聖杯戦争開幕！（${config.playerCount}人戦 / NPC:${npcs.length}体 / 昼1アクション制）`, 'gold');
     renderAll();
 
     const openInit = AREAS.filter(a => a.id !== 'ryudo').map(a => a.id);
@@ -1419,7 +1443,7 @@ document.addEventListener('DOMContentLoaded', () => {
         order.push(G.players[(G.startIdx + i) % G.players.length]);
       }
 
-      // 昼フェイズ（2D6）
+      // 昼フェイズ（案A：1アクション制 移動 or 1D6）
       G.phase = 'day';
       renderAll();
       for (const p of order) {
@@ -1470,7 +1494,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 7. 画面描画
+  // 7. 画面描画（大型カラー駒・自分駒ゴールド強調・エリア詳細）
   // =========================================================================
 
   function openModal(html) {
@@ -1487,15 +1511,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderAll() {
     if (!G) return;
-    const labels = { placement: '初期配置', day: '昼フェイズ (2D6)', night: '夜フェイズ (戦闘)', end: '終了フェイズ', gameover: '決着' };
+    const labels = { placement: '初期配置', day: '昼フェイズ (移動 or 1D6)', night: '夜フェイズ (戦闘)', end: '終了フェイズ', gameover: '決着' };
     document.getElementById('dayBadge').textContent = `${G.day}日目 / 7`;
     document.getElementById('phaseBadge').textContent = labels[G.phase] || G.phase;
     document.getElementById('deckCountBadge').textContent = `宝具山札: ${G.npDeck.length} / 捨札: ${G.npDiscard.length}`;
 
     renderMap();
+    renderAreaInspector();
     renderHumanDashboard();
     renderScoreboard();
     renderLogs();
+  }
+
+  function renderAreaInspector() {
+    const box = document.getElementById('areaInspectorBox');
+    if (!G || !G.inspectedAreaId) {
+      box.classList.add('hidden');
+      return;
+    }
+    const a = AREA_MAP[G.inspectedAreaId];
+    const units = getAliveInArea(a.id, null);
+    const isTerr = G.casterTerritories.includes(a.id);
+    box.classList.remove('hidden');
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+        <div>
+          <strong class="serif" style="color:#fef3c7;font-size:0.86rem;">${a.name}</strong>
+          <span style="color:#fbbf24;margin-left:6px;font-size:0.72rem;">${a.type === 'grand' ? '大霊地(+2/撃破+1)' : a.type === 'ley' ? '霊地(+1)' : a.type === 'hub' ? '要衝' : '市街地'}${isTerr ? ' [キャスター陣地]' : ''}</span>
+        </div>
+        <button type="button" id="closeInspectorBtn" style="color:var(--text-sub);font-size:0.72rem;">✕ 閉じる</button>
+      </div>
+      ${units.length === 0
+        ? '<div style="color:var(--text-sub);">現在、滞在しているサーヴァントはいません。</div>'
+        : `<div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${units.map(u => `
+              <span style="display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:7px;background:#0f172a;border:1.5px solid ${u.isHuman ? '#fbbf24' : 'rgba(148,163,184,0.35)'};">
+                <span class="dot" style="background:${u.servant.color};"></span>
+                <strong style="color:${u.isHuman ? '#fde68a' : '#f8fafc'};">${u.name}</strong>
+                <span style="color:#fda4af;">HP${u.hp}/${u.maxHp}</span>
+                ${!u.isNpc ? `<span style="color:#7dd3fc;">魔${totalMana(u)}</span>` : ''}
+                <span style="color:#cbd5e1;">D${u.servant.dice}</span>
+              </span>
+            `).join('')}
+          </div>`
+      }
+    `;
+    const cb = document.getElementById('closeInspectorBtn');
+    if (cb) cb.addEventListener('click', () => { G.inspectedAreaId = null; renderAreaInspector(); });
   }
 
   function renderMap() {
@@ -1510,7 +1572,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (drawn.has(key)) return;
         drawn.add(key);
         const b = AREA_MAP[nbId];
-        edges += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(223,185,97,0.45)" stroke-width="2.3" />`;
+        edges += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(251,191,36,0.45)" stroke-width="2.5" />`;
       });
     });
 
@@ -1519,27 +1581,38 @@ document.addEventListener('DOMContentLoaded', () => {
       const selectable = G.selectableAreas.includes(a.id);
       const isTerr = G.casterTerritories.includes(a.id);
       const fill = a.type === 'grand' ? '#422006' : a.type === 'ley' ? '#0c2747' : a.type === 'hub' ? '#1e1b4b' : '#1e293b';
-      const stroke = selectable ? '#fde047' : a.type === 'grand' ? '#f59e0b' : a.type === 'ley' ? '#38bdf8' : '#64748b';
+      const stroke = selectable ? '#fbbf24' : a.type === 'grand' ? '#f59e0b' : a.type === 'ley' ? '#38bdf8' : '#64748b';
       const subLbl = a.type === 'grand' ? '大霊地+2/撃破+1' : a.type === 'ley' ? '霊地 占有+1' : a.type === 'hub' ? '要衝' : '市街地';
 
       const units = getAliveInArea(a.id, null);
+      // 大型駒（半径17px）を複数でも重ならないよう2段整列配置
       const tokens = units.map((u, idx) => {
-        const ox = (idx - (units.length - 1) / 2) * 24;
-        const border = u.isHuman ? '#fde047' : u.isNpc ? '#f43f5e' : '#e2e8f0';
+        const perRow = units.length <= 4 ? units.length : Math.ceil(units.length / 2);
+        const row = Math.floor(idx / perRow);
+        const col = idx % perRow;
+        const rowCount = row === 0 ? Math.min(perRow, units.length) : units.length - perRow;
+        const ox = (col - (rowCount - 1) / 2) * 38;
+        const oy = 31 + row * 34;
+
+        const strokeCol = u.isHuman ? '#fde047' : u.isNpc ? '#fda4af' : u.servant.stroke;
+        const strokeW = u.isHuman ? 3.2 : (u.servant.id === 'assassin' ? 2.8 : 2.2);
+
         return `
-          <g transform="translate(${a.x + ox},${a.y + 24})">
-            <circle r="11" fill="${u.servant.color}" stroke="${border}" stroke-width="${u.isHuman ? 2.5 : 1.5}" />
-            <text y="4" text-anchor="middle" font-size="10" font-weight="800" fill="#060b19">${u.isNpc ? '逸' : u.servant.short}</text>
+          <g transform="translate(${a.x + ox},${a.y + oy})">
+            ${u.isHuman ? `<circle r="23" fill="none" stroke="#fbbf24" stroke-width="2.5" class="human-pulse-ring" />` : ''}
+            ${u.isHuman ? `<circle r="19.5" fill="none" stroke="#fef08a" stroke-width="1.8" />` : ''}
+            <circle r="16.5" fill="${u.servant.color}" stroke="${strokeCol}" stroke-width="${strokeW}" />
+            <text y="6" text-anchor="middle" font-size="15.5" font-weight="900" fill="#ffffff" style="text-shadow:0 1px 3px rgba(0,0,0,0.85);">${u.isNpc ? '逸' : u.servant.short}</text>
           </g>
         `;
       }).join('');
 
       nodes += `
-        <g data-area-id="${a.id}" class="${selectable ? 'map-selectable' : ''}">
-          <rect x="${a.x - 66}" y="${a.y - 25}" width="132" height="46" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${selectable ? 3 : 1.8}" />
-          ${isTerr ? `<rect x="${a.x - 70}" y="${a.y - 29}" width="140" height="54" rx="12" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 3" />` : ''}
-          <text x="${a.x}" y="${a.y - 5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f8fafc">${a.name}</text>
-          <text x="${a.x}" y="${a.y + 11}" text-anchor="middle" font-size="9.5" fill="#cbd5e1">${subLbl}${isTerr ? ' [陣]' : ''}</text>
+        <g data-area-id="${a.id}" class="${selectable ? 'map-selectable' : 'map-area-clickable'}">
+          <rect x="${a.x - 74}" y="${a.y - 26}" width="148" height="48" rx="11" fill="${fill}" stroke="${stroke}" stroke-width="${selectable ? 3.5 : 2}" />
+          ${isTerr ? `<rect x="${a.x - 78}" y="${a.y - 30}" width="156" height="56" rx="13" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="5 3" />` : ''}
+          <text x="${a.x}" y="${a.y - 5}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#f8fafc">${a.name}</text>
+          <text x="${a.x}" y="${a.y + 12}" text-anchor="middle" font-size="10" font-weight="700" fill="#cbd5e1">${subLbl}${isTerr ? ' [陣]' : ''}</text>
           ${tokens}
         </g>
       `;
@@ -1554,6 +1627,9 @@ document.addEventListener('DOMContentLoaded', () => {
           G.selectableAreas = [];
           G.onAreaSelect = null;
           cb(aid);
+        } else if (G) {
+          G.inspectedAreaId = (G.inspectedAreaId === aid) ? null : aid;
+          renderAreaInspector();
         }
       });
     });
@@ -1566,16 +1642,16 @@ document.addEventListener('DOMContentLoaded', () => {
       : p.hand.map(c => `
           <div class="np-card">
             <div style="display:flex;justify-content:space-between;gap:4px;">
-              <strong class="serif" style="color:#fef3c7;font-size:0.78rem;">${c.name}</strong>
-              <span style="font-size:0.68rem;color:#f3dc9b;">コスト${c.cost}</span>
+              <strong class="serif np-title" style="font-size:0.78rem;">${c.name}</strong>
+              <span class="np-cost" style="font-size:0.68rem;">コスト${c.cost}</span>
             </div>
-            <div style="font-size:0.66rem;color:#7dd3fc;">${c.type}</div>
-            <div style="font-size:0.68rem;color:#cbd5e1;margin-top:2px;">${c.desc}</div>
+            <div class="np-type" style="font-size:0.66rem;">${c.type}</div>
+            <div class="np-desc" style="font-size:0.68rem;margin-top:2px;">${c.desc}</div>
           </div>
         `).join('');
 
     document.getElementById('humanDashboard').innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(223,185,97,0.22);padding-bottom:8px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(245,158,11,0.22);padding-bottom:8px;margin-bottom:10px;">
         <div>
           <div style="display:flex;align-items:center;gap:6px;">
             <span class="dot" style="background:${p.servant.color};"></span>
@@ -1585,7 +1661,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="font-size:0.72rem;color:var(--text-sub);margin-top:2px;">現在地: ${p.area ? AREA_MAP[p.area].name : '未配置'}${!p.alive ? '（脱落）' : ''}</div>
         </div>
         <div style="text-align:right;">
-          <div style="font-size:0.68rem;color:#dfb961;">臨界値</div>
+          <div style="font-size:0.68rem;color:#fbbf24;">臨界値</div>
           <div class="serif" style="font-size:1.5rem;font-weight:800;color:#fef3c7;line-height:1;">${p.criticality}</div>
         </div>
       </div>
@@ -1612,7 +1688,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderScoreboard() {
     const sorted = G.players.slice().sort((a, b) => (b.criticality - a.criticality) || (b.kills - a.kills) || (b.hp - a.hp));
     document.getElementById('scoreboardList').innerHTML = sorted.map(p => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 9px;border-radius:8px;font-size:0.76rem;border:1px solid ${p.isHuman ? 'rgba(223,185,97,0.6)' : 'rgba(148,163,184,0.2)'};background:${p.isHuman ? 'rgba(223,185,97,0.12)' : 'rgba(6,11,25,0.6)'};opacity:${p.alive ? 1 : 0.45};">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 9px;border-radius:8px;font-size:0.76rem;border:1px solid ${p.isHuman ? 'rgba(251,191,36,0.75)' : 'rgba(148,163,184,0.2)'};background:${p.isHuman ? 'rgba(245,158,11,0.14)' : 'rgba(6,11,25,0.6)'};opacity:${p.alive ? 1 : 0.45};">
         <div style="display:flex;align-items:center;gap:6px;min-width:0;">
           <span class="dot" style="background:${p.servant.color};"></span>
           <strong>${p.name}</strong>
@@ -1653,6 +1729,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `);
       document.querySelectorAll('[data-pick-area]').forEach(btn => {
         btn.addEventListener('click', () => {
+          btn.classList.add('selected');
           G.selectableAreas = [];
           G.onAreaSelect = null;
           resolve(btn.getAttribute('data-pick-area'));
@@ -1678,116 +1755,49 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 8. 昼フェイズ（2D6行動＋名門振り直し＋一般魔術師±1＋令呪）
+  // 8. 昼フェイズ（案A：1アクション制「移動」or「1D6」）
   // =========================================================================
 
-  function dayDieLabel(d) {
-    if (d <= 2) return '移動';
-    if (d <= 4) return '魔力供給';
-    if (d === 5) return '奇襲';
+  function dayDieLabel1D6(d) {
+    if (d <= 3) return '魔力供給';
+    if (d <= 5) return '奇襲';
     return '宝具探索';
   }
 
   async function runHumanDayPhase(p) {
-    const dice = [rollD6(), rollD6()];
-    const used = [false, false];
-    let nobleUsed = false;
-    let mageUsed = false;
-    let selectedIdx = 0;
-
-    while ((!used[0] || !used[1]) && p.alive && !G.gameOver) {
-      if (used[selectedIdx]) selectedIdx = used[0] ? 1 : 0;
-
-      const act = await new Promise(resolve => {
-        const curVal = dice[selectedIdx];
-        setActionPanel('昼フェイズ：2D6行動（ダイスを選んで2回実行）', `
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-            ${[0, 1].map(idx => `
-              <button type="button" data-pick-die="${idx}" ${used[idx] ? 'disabled' : ''} style="display:flex;flex-direction:column;align-items:center;gap:4px;">
-                <span class="die-box ${used[idx] ? 'used-die' : selectedIdx === idx ? 'active-die' : ''}">${dice[idx]}</span>
-                <span style="font-size:0.72rem;color:${used[idx] ? '#64748b' : '#fde68a'};font-weight:700;">${used[idx] ? '使用済' : dayDieLabel(dice[idx])}</span>
-              </button>
-            `).join('')}
-            <div style="display:flex;flex-wrap:wrap;gap:6px;flex:1;">
-              ${p.master.id === 'noble' && !nobleUsed ? `<button type="button" id="nobleRerollBtn" class="btn btn-sm">名門: 選択ダイス振り直し</button>` : ''}
-              ${p.master.id === 'mage' && !mageUsed && curVal > 1 ? `<button type="button" id="mageMinusBtn" class="btn btn-sm">一般魔術師: -1</button>` : ''}
-              ${p.master.id === 'mage' && !mageUsed && curVal < 5 ? `<button type="button" id="magePlusBtn" class="btn btn-sm">一般魔術師: +1</button>` : ''}
-              ${p.commandSpells > 0 ? `<button type="button" id="csSetBtn" class="btn btn-crimson btn-sm">令呪: 出目変更</button>` : ''}
-            </div>
+    // ステップ1：「移動」か「1D6を振る」を選択
+    const mainChoice = await new Promise(resolve => {
+      let chosen = null;
+      const draw = () => {
+        setActionPanel('昼フェイズ（1アクション制）：行動を選択', `
+          <p style="color:#cbd5e1;margin-bottom:10px;">「移動」または「1D6を振る（1-3供給 / 4-5奇襲 / 6探索）」のどちらか1つを選んでください。</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+            <button type="button" id="pickMoveActionBtn" class="btn ${chosen === 'move' ? 'selected' : ''}" style="padding:12px;">
+              移動する${p.servant.id === 'rider' ? '（最大2エリア）' : ''}
+            </button>
+            <button type="button" id="pickDiceActionBtn" class="btn ${chosen === 'dice' ? 'selected' : ''}" style="padding:12px;">
+              1D6を振る
+            </button>
           </div>
-          <button type="button" id="execDieBtn" class="btn btn-gold btn-sm">選択中（${curVal}：${dayDieLabel(curVal)}）を実行する</button>
+          <button type="button" id="confirmDayMainBtn" class="btn btn-gold" style="width:100%;" ${!chosen ? 'disabled' : ''}>
+            ${chosen === 'move' ? '移動先を選ぶ' : chosen === 'dice' ? '1D6を振って実行する' : '行動を選択してください'}
+          </button>
         `);
-
-        document.querySelectorAll('[data-pick-die]').forEach(b => {
-          b.addEventListener('click', () => resolve({ type: 'select', idx: Number(b.getAttribute('data-pick-die')) }));
-        });
-        document.getElementById('execDieBtn').addEventListener('click', () => resolve({ type: 'exec' }));
-        const nr = document.getElementById('nobleRerollBtn');
-        if (nr) nr.addEventListener('click', () => resolve({ type: 'noble' }));
-        const mm = document.getElementById('mageMinusBtn');
-        if (mm) mm.addEventListener('click', () => resolve({ type: 'mage-1' }));
-        const mp = document.getElementById('magePlusBtn');
-        if (mp) mp.addEventListener('click', () => resolve({ type: 'mage+1' }));
-        const cs = document.getElementById('csSetBtn');
-        if (cs) cs.addEventListener('click', () => resolve({ type: 'csSet' }));
-      });
-
-      if (act.type === 'select') {
-        selectedIdx = act.idx;
-      } else if (act.type === 'noble') {
-        nobleUsed = true;
-        dice[selectedIdx] = rollD6();
-        addLog(`名門魔術師の能力でダイスを振り直しました（出目:${dice[selectedIdx]}）。`, 'info');
-      } else if (act.type === 'mage-1') {
-        mageUsed = true;
-        dice[selectedIdx] -= 1;
-        addLog(`一般魔術師の能力で出目を ${dice[selectedIdx]} に変更。`, 'info');
-      } else if (act.type === 'mage+1') {
-        mageUsed = true;
-        dice[selectedIdx] += 1;
-        addLog(`一般魔術師の能力で出目を ${dice[selectedIdx]} に変更。`, 'info');
-      } else if (act.type === 'csSet') {
-        const num = await promptChooseNumber('令呪：好きな出目を選択（1〜6）');
-        if (num) {
-          p.commandSpells--;
-          dice[selectedIdx] = num;
-          addLog(`令呪で行動ダイスを ${num} に変更しました。`, 'info');
-        }
-      } else if (act.type === 'exec') {
-        used[selectedIdx] = true;
-        await executeHumanDayDie(p, dice[selectedIdx]);
-        renderAll();
-      }
-    }
-  }
-
-  function promptChooseNumber(title) {
-    return new Promise(resolve => {
-      openModal(`
-        <h3 class="serif" style="font-size:1rem;color:#f3dc9b;margin-bottom:10px;">${title}</h3>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
-          ${[1, 2, 3, 4, 5, 6].map(n => `<button type="button" class="btn" data-num="${n}">${n} (${dayDieLabel(n)})</button>`).join('')}
-        </div>
-        <button type="button" id="cancelNumBtn" class="btn btn-sm">キャンセル</button>
-      `);
-      document.querySelectorAll('[data-num]').forEach(b => {
-        b.addEventListener('click', () => { closeModal(); resolve(Number(b.getAttribute('data-num'))); });
-      });
-      document.getElementById('cancelNumBtn').addEventListener('click', () => { closeModal(); resolve(null); });
+        document.getElementById('pickMoveActionBtn').addEventListener('click', () => { chosen = 'move'; draw(); });
+        document.getElementById('pickDiceActionBtn').addEventListener('click', () => { chosen = 'dice'; draw(); });
+        document.getElementById('confirmDayMainBtn').addEventListener('click', () => resolve(chosen));
+      };
+      draw();
     });
-  }
 
-  async function executeHumanDayDie(p, d) {
-    const tag = `昼行動：出目 ${d}【${dayDieLabel(d)}】`;
-
-    if (d <= 2) {
+    if (mainChoice === 'move') {
       const steps = p.servant.id === 'rider' ? 2 : 1;
       const reach = getReachableAreas(p.area, steps);
       const dest = await new Promise(resolve => {
         G.selectableAreas = reach;
         G.onAreaSelect = (aid) => resolve(aid);
-        setActionPanel(tag, `
-          <p style="color:#cbd5e1;margin-bottom:8px;">移動先を選択してください${steps === 2 ? '（ライダー：最大2エリア先まで）' : ''}。</p>
+        setActionPanel('昼行動【移動】：移動先を選択', `
+          <p style="color:#cbd5e1;margin-bottom:8px;">移動先をマップまたはボタンから選んでください${steps === 2 ? '（ライダー：最大2エリア先まで）' : ''}。</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             ${reach.map(id => `<button type="button" class="btn btn-sm" data-mv="${id}">${AREA_MAP[id].name}</button>`).join('')}
             <button type="button" id="stayBtn" class="btn btn-sm">移動せず留まる</button>
@@ -1801,29 +1811,120 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       if (dest) {
         moveEntity(p, dest);
-        addLog(`あなたが「${AREA_MAP[dest].name}」へ移動しました。`);
+        addLog(`昼行動【移動】：あなたが「${AREA_MAP[dest].name}」へ移動しました。`);
       } else {
-        addLog('あなたは移動せず留まりました。');
+        addLog('昼行動：あなたは移動せず留まりました。');
       }
-    } else if (d <= 4) {
+      renderAll();
+      return;
+    }
+
+    // ステップ2：「1D6を振る」を選んだ場合（名門振り直し・一般魔術師±1・令呪変更）
+    let d = rollD6();
+    let nobleUsed = false;
+    let mageUsed = false;
+
+    while (true) {
+      const act = await new Promise(resolve => {
+        setActionPanel(`昼行動【1D6】：出目 ${d}（${dayDieLabel1D6(d)}）`, `
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+              <span class="die-box">${d}</span>
+              <span style="font-size:0.76rem;color:#fde68a;font-weight:800;">${dayDieLabel1D6(d)}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;flex:1;">
+              ${p.master.id === 'noble' && !nobleUsed ? `<button type="button" id="nobleRerollBtn" class="btn btn-sm">名門: 振り直し</button>` : ''}
+              ${p.master.id === 'mage' && !mageUsed && d > 1 ? `<button type="button" id="mageMinusBtn" class="btn btn-sm">一般魔術師: -1</button>` : ''}
+              ${p.master.id === 'mage' && !mageUsed && d < 5 ? `<button type="button" id="magePlusBtn" class="btn btn-sm">一般魔術師: +1</button>` : ''}
+              ${p.commandSpells > 0 ? `<button type="button" id="csSetBtn" class="btn btn-crimson btn-sm">令呪: 出目変更</button>` : ''}
+            </div>
+          </div>
+          <button type="button" id="execDieBtn" class="btn btn-gold btn-sm">出目 ${d}（${dayDieLabel1D6(d)}）を実行する</button>
+        `);
+        document.getElementById('execDieBtn').addEventListener('click', () => resolve('exec'));
+        const nr = document.getElementById('nobleRerollBtn');
+        if (nr) nr.addEventListener('click', () => resolve('noble'));
+        const mm = document.getElementById('mageMinusBtn');
+        if (mm) mm.addEventListener('click', () => resolve('mage-1'));
+        const mp = document.getElementById('magePlusBtn');
+        if (mp) mp.addEventListener('click', () => resolve('mage+1'));
+        const cs = document.getElementById('csSetBtn');
+        if (cs) cs.addEventListener('click', () => resolve('csSet'));
+      });
+
+      if (act === 'noble') {
+        nobleUsed = true;
+        d = rollD6();
+        addLog(`名門魔術師の能力で1D6を振り直しました（出目:${d}）。`, 'info');
+      } else if (act === 'mage-1') {
+        mageUsed = true;
+        d -= 1;
+        addLog(`一般魔術師の能力で出目を ${d} に変更。`, 'info');
+      } else if (act === 'mage+1') {
+        mageUsed = true;
+        d += 1;
+        addLog(`一般魔術師の能力で出目を ${d} に変更。`, 'info');
+      } else if (act === 'csSet') {
+        const num = await promptChooseNumber('令呪：好きな出目を選択（1〜6）');
+        if (num) {
+          p.commandSpells--;
+          d = num;
+          addLog(`令呪で1D6の出目を ${num} に変更しました。`, 'info');
+        }
+      } else {
+        break;
+      }
+    }
+
+    await executeHumanDayDie(p, d);
+    renderAll();
+  }
+
+  function promptChooseNumber(title) {
+    return new Promise(resolve => {
+      openModal(`
+        <h3 class="serif" style="font-size:1rem;color:#f3dc9b;margin-bottom:10px;">${title}</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+          ${[1, 2, 3, 4, 5, 6].map(n => `<button type="button" class="btn" data-num="${n}">${n} (${dayDieLabel1D6(n)})</button>`).join('')}
+        </div>
+        <button type="button" id="cancelNumBtn" class="btn btn-sm">キャンセル</button>
+      `);
+      document.querySelectorAll('[data-num]').forEach(b => {
+        b.addEventListener('click', () => { closeModal(); resolve(Number(b.getAttribute('data-num'))); });
+      });
+      document.getElementById('cancelNumBtn').addEventListener('click', () => { closeModal(); resolve(null); });
+    });
+  }
+
+  async function executeHumanDayDie(p, d) {
+    const tag = `昼行動：出目 ${d}【${dayDieLabel1D6(d)}】`;
+
+    if (d <= 3) {
+      // 1-3: 魔力供給
       const inTerr = p.servant.id === 'caster' && G.casterTerritories.includes(p.area);
       const hpGain = 1 + (p.master.id === 'executor' ? 1 : 0) + (inTerr ? 1 : 0);
       const manaGain = 2 + (inTerr ? 1 : 0);
 
       const choice = await new Promise(resolve => {
-        setActionPanel(tag, `
-          <p style="color:#cbd5e1;margin-bottom:8px;">魔力供給の効果を選んでください${inTerr ? '（陣地内：HP・魔力回復+1／臨界値は対象外）' : ''}。</p>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" data-sup="hp" class="btn btn-sm">HP回復 (+${hpGain})</button>
-            ${p.servant.id !== 'berserker' ? `
-              <button type="button" data-sup="mana" class="btn btn-sm">魔力回復 (+${manaGain})</button>
-              <button type="button" data-sup="crit" class="btn btn-sm">臨界値 +1</button>
-            ` : '<span style="font-size:0.74rem;color:#fcd34d;align-self:center;">※【狂化】のためHP回復のみ</span>'}
-          </div>
-        `);
-        document.querySelectorAll('[data-sup]').forEach(b => {
-          b.addEventListener('click', () => resolve(b.getAttribute('data-sup')));
-        });
+        let sel = null;
+        const draw = () => {
+          setActionPanel(tag, `
+            <p style="color:#cbd5e1;margin-bottom:8px;">魔力供給の効果を選んでください${inTerr ? '（陣地内：HP・魔力回復+1／臨界値は対象外）' : ''}。</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <button type="button" data-sup="hp" class="btn btn-sm ${sel === 'hp' ? 'selected' : ''}">HP回復 (+${hpGain})</button>
+              ${p.servant.id !== 'berserker' ? `
+                <button type="button" data-sup="mana" class="btn btn-sm ${sel === 'mana' ? 'selected' : ''}">魔力回復 (+${manaGain})</button>
+                <button type="button" data-sup="crit" class="btn btn-sm ${sel === 'crit' ? 'selected' : ''}">臨界値 +1</button>
+              ` : '<span style="font-size:0.74rem;color:#fcd34d;align-self:center;">※【狂化】のためHP回復のみ</span>'}
+            </div>
+            <button type="button" id="confirmSupBtn" class="btn btn-gold btn-sm" ${!sel ? 'disabled' : ''}>この効果で決定する</button>
+          `);
+          document.querySelectorAll('[data-sup]').forEach(b => {
+            b.addEventListener('click', () => { sel = b.getAttribute('data-sup'); draw(); });
+          });
+          document.getElementById('confirmSupBtn').addEventListener('click', () => resolve(sel));
+        };
+        draw();
       });
 
       if (choice === 'hp') {
@@ -1836,7 +1937,8 @@ document.addEventListener('DOMContentLoaded', () => {
         p.criticality += 1;
         addLog(`魔力供給：臨界値+1（計${p.criticality}）。`, 'info');
       }
-    } else if (d === 5) {
+    } else if (d <= 5) {
+      // 4-5: 奇襲（隣接エリアの敵へ移動＆即戦闘。対象がいなければ通常移動または待機）
       const steps = p.servant.id === 'rider' ? 2 : 1;
       const reach = getReachableAreas(p.area, steps);
       const areas = [p.area].concat(reach);
@@ -1847,10 +1949,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const picked = await new Promise(resolve => {
         setActionPanel(tag, `
-          <p style="color:#cbd5e1;margin-bottom:8px;">奇襲対象を選ぶか、移動のみ実行してください${steps === 2 ? '（ライダー：最大2エリア先まで）' : ''}。</p>
+          <p style="color:#cbd5e1;margin-bottom:8px;">
+            ${targets.length > 0
+              ? `奇襲対象を選ぶか、通常移動・待機してください${steps === 2 ? '（ライダー：最大2エリア先まで）' : ''}。`
+              : '奇襲できる敵がいないため、通常移動または待機を選べます。'}
+          </p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             ${targets.map((t, i) => `<button type="button" data-amb="${i}" class="btn btn-crimson btn-sm">${t.move ? AREA_MAP[t.area].short + '→' : '同エリア:'}${t.target.name}(HP${t.target.hp})</button>`).join('')}
-            ${reach.map(id => `<button type="button" data-amb-mv="${id}" class="btn btn-sm">移動のみ: ${AREA_MAP[id].short}</button>`).join('')}
+            ${reach.map(id => `<button type="button" data-amb-mv="${id}" class="btn btn-sm">通常移動: ${AREA_MAP[id].short}</button>`).join('')}
             <button type="button" id="skipAmbBtn" class="btn btn-sm">待機</button>
           </div>
         `);
@@ -1871,9 +1977,12 @@ document.addEventListener('DOMContentLoaded', () => {
         await resolveCombat(p, picked.data.target, { isRanged: false });
       } else if (picked.kind === 'mv') {
         moveEntity(p, picked.area);
-        addLog(`奇襲移動：あなたが「${AREA_MAP[picked.area].name}」へ移動しました。`);
+        addLog(`奇襲（通常移動）：あなたが「${AREA_MAP[picked.area].name}」へ移動しました。`);
+      } else {
+        addLog('奇襲：待機しました。');
       }
-    } else if (d === 6) {
+    } else {
+      // 6: 宝具探索
       let drawn = null;
       if (p.master.id === 'heretic') {
         const c1 = drawNpCard();
@@ -1883,8 +1992,8 @@ document.addEventListener('DOMContentLoaded', () => {
             openModal(`
               <h3 class="serif" style="color:#f3dc9b;margin-bottom:8px;">異端の魔術師：2枚から1枚を選択</h3>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button type="button" id="pickC1" class="np-card"><strong style="color:#fef3c7;">${c1.name}</strong><div style="font-size:0.72rem;color:#cbd5e1;margin-top:4px;">${c1.desc}</div></button>
-                <button type="button" id="pickC2" class="np-card"><strong style="color:#fef3c7;">${c2.name}</strong><div style="font-size:0.72rem;color:#cbd5e1;margin-top:4px;">${c2.desc}</div></button>
+                <button type="button" id="pickC1" class="np-card"><strong class="np-title">${c1.name}</strong><div class="np-desc" style="font-size:0.72rem;margin-top:4px;">${c1.desc}</div></button>
+                <button type="button" id="pickC2" class="np-card"><strong class="np-title">${c2.name}</strong><div class="np-desc" style="font-size:0.72rem;margin-top:4px;">${c2.desc}</div></button>
               </div>
             `);
             document.getElementById('pickC1').addEventListener('click', () => { closeModal(); resolve([c1, c2]); });
@@ -1905,14 +2014,13 @@ document.addEventListener('DOMContentLoaded', () => {
         p.hand.push(drawn);
         addLog(`宝具探索：「${drawn.name}」を獲得しました。`, 'info');
       } else {
-        // 手札上限2枚超過時の入れ替え選択
         const dropIdx = await new Promise(resolve => {
           openModal(`
             <h3 class="serif" style="color:#f3dc9b;margin-bottom:8px;">手札上限（2枚）：捨てる宝具を選択</h3>
             <p style="font-size:0.78rem;color:var(--text-sub);margin-bottom:10px;">新しく引いた宝具：<strong>${drawn.name}</strong>（${drawn.desc}）</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
-              ${p.hand.map((c, i) => `<button type="button" data-drop="${i}" class="np-card"><div style="font-size:0.7rem;color:#fda4af;">手札を捨てる</div><strong style="color:#fef3c7;">${c.name}</strong></button>`).join('')}
-              <button type="button" data-drop="new" class="np-card"><div style="font-size:0.7rem;color:#fda4af;">引いたカードを捨てる</div><strong style="color:#fef3c7;">${drawn.name}</strong></button>
+              ${p.hand.map((c, i) => `<button type="button" data-drop="${i}" class="np-card"><div style="font-size:0.7rem;color:#fda4af;">手札を捨てる</div><strong class="np-title">${c.name}</strong></button>`).join('')}
+              <button type="button" data-drop="new" class="np-card"><div style="font-size:0.7rem;color:#fda4af;">引いたカードを捨てる</div><strong class="np-title">${drawn.name}</strong></button>
             </div>
           `);
           document.querySelectorAll('[data-drop]').forEach(b => {
@@ -1933,94 +2041,82 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function runCpuDayPhase(p) {
-    setActionPanel(`${p.name}（${p.servant.name}）の昼フェイズ (2D6)`, '<p style="color:var(--text-sub);">行動を思考中...</p>');
-    const dice = [rollD6(), rollD6()];
+    setActionPanel(`${p.name}（${p.servant.name}）の昼フェイズ`, '<p style="color:var(--text-sub);">移動か1D6を思考中...</p>');
+    await sleep(170);
 
-    // 名門魔術師・一般魔術師の簡易最適化
-    if (p.master.id === 'noble' && dice[0] === 6 && p.hand.length >= 2) {
-      dice[0] = rollD6();
-    } else if (p.master.id === 'mage') {
-      const idx = dice.findIndex(v => v <= 2 && AREA_MAP[p.area].soloPts > 0 && getAliveInArea(p.area, p.id).length === 0);
-      if (idx >= 0) dice[idx] = 3;
+    const steps = p.servant.id === 'rider' ? 2 : 1;
+    const cands = getReachableAreas(p.area, steps);
+    let bestArea = null;
+    let bestSc = evalArea(p, p.area);
+    cands.forEach(aid => {
+      const sc = evalArea(p, aid);
+      if (sc > bestSc) { bestSc = sc; bestArea = aid; }
+    });
+
+    // 移動した方が明確に得なら移動を選択、そうでなければ1D6を振る
+    const shouldStayForTerr = p.servant.id === 'caster' && !G.casterTerritories.includes(p.area) && G.casterTerritories.length < 3 && AREA_MAP[p.area].soloPts > 0;
+    const chooseMove = bestArea && !shouldStayForTerr && (bestSc > evalArea(p, p.area) + 1.8) && p.hp >= 2;
+
+    if (chooseMove) {
+      moveEntity(p, bestArea);
+      addLog(`${p.name}が昼行動【移動】で「${AREA_MAP[bestArea].name}」へ移動。`);
+      renderAll();
+      return;
     }
 
-    for (let i = 0; i < 2; i++) {
-      if (!p.alive || G.gameOver) break;
-      await sleep(160);
-      const d = dice[i];
+    let d = rollD6();
+    if (p.master.id === 'noble' && d === 6 && p.hand.length >= 2) d = rollD6();
+    else if (p.master.id === 'mage' && d === 4 && p.hp <= 2) d = 3;
 
-      if (d <= 2) {
-        const solo = getAliveInArea(p.area, p.id).length === 0;
-        if (!(p.servant.id === 'caster' && G.casterTerritories.includes(p.area) && AREA_MAP[p.area].soloPts > 0 && solo)) {
-          const steps = p.servant.id === 'rider' ? 2 : 1;
-          const cands = getReachableAreas(p.area, steps);
-          let best = null, bestSc = evalArea(p, p.area) + 0.4;
-          cands.forEach(aid => {
-            const sc = evalArea(p, aid);
-            if (sc > bestSc) { bestSc = sc; best = aid; }
-          });
-          if (best) {
-            moveEntity(p, best);
-            addLog(`${p.name}が「${AREA_MAP[best].name}」へ移動。`);
-          }
-        }
-      } else if (d <= 4) {
-        const inTerr = p.servant.id === 'caster' && G.casterTerritories.includes(p.area);
-        const hpGain = 1 + (p.master.id === 'executor' ? 1 : 0) + (inTerr ? 1 : 0);
-        const manaGain = 2 + (inTerr ? 1 : 0);
-        if (p.servant.id === 'berserker' || p.hp <= p.maxHp - 2 || p.hp <= 2) {
-          if (p.hp < p.maxHp) {
-            p.hp = Math.min(p.maxHp, p.hp + hpGain);
-            addLog(`${p.name}がHP回復（HP:${p.hp}）。`);
-          } else if (p.servant.id !== 'berserker') {
-            p.criticality += 1;
-            addLog(`${p.name}が臨界値+1（計${p.criticality}）。`);
-          }
-        } else if (p.mana < p.maxMana && p.mana <= 1) {
-          p.mana = Math.min(p.maxMana, p.mana + manaGain);
-          addLog(`${p.name}が魔力回復（魔力:${p.mana}）。`);
-        } else {
+    if (d <= 3) {
+      const inTerr = p.servant.id === 'caster' && G.casterTerritories.includes(p.area);
+      const hpGain = 1 + (p.master.id === 'executor' ? 1 : 0) + (inTerr ? 1 : 0);
+      const manaGain = 2 + (inTerr ? 1 : 0);
+      if (p.servant.id === 'berserker' || p.hp <= p.maxHp - 2 || p.hp <= 2) {
+        if (p.hp < p.maxHp) {
+          p.hp = Math.min(p.maxHp, p.hp + hpGain);
+          addLog(`${p.name}が魔力供給でHP回復（HP:${p.hp}）。`);
+        } else if (p.servant.id !== 'berserker') {
           p.criticality += 1;
-          addLog(`${p.name}が臨界値+1（計${p.criticality}）。`);
+          addLog(`${p.name}が魔力供給で臨界値+1（計${p.criticality}）。`);
         }
-      } else if (d === 5) {
-        const steps = p.servant.id === 'rider' ? 2 : 1;
-        const areas = [p.area].concat(getReachableAreas(p.area, steps));
-        let bestT = null, bestA = null;
-        areas.forEach(aid => {
-          getAliveInArea(aid, p.id).forEach(e => {
-            if (p.servant.dice >= e.servant.dice || e.hp <= 2 || p.servant.id === 'berserker') {
-              if (!bestT || e.hp < bestT.hp) { bestT = e; bestA = aid; }
-            }
-          });
+      } else if (p.mana < p.maxMana && p.mana <= 1) {
+        p.mana = Math.min(p.maxMana, p.mana + manaGain);
+        addLog(`${p.name}が魔力供給で魔力回復（魔力:${p.mana}）。`);
+      } else {
+        p.criticality += 1;
+        addLog(`${p.name}が魔力供給で臨界値+1（計${p.criticality}）。`);
+      }
+    } else if (d <= 5) {
+      const areas = [p.area].concat(cands);
+      let bestT = null, bestA = null;
+      areas.forEach(aid => {
+        getAliveInArea(aid, p.id).forEach(e => {
+          if (p.servant.dice >= e.servant.dice || e.hp <= 2 || p.servant.id === 'berserker') {
+            if (!bestT || e.hp < bestT.hp) { bestT = e; bestA = aid; }
+          }
         });
-        if (bestT && p.hp >= 2) {
-          if (bestA !== p.area) moveEntity(p, bestA);
-          p.attackedThisTurn = true;
-          addLog(`${p.name}が${bestT.name}へ奇襲！`, 'combat');
-          renderAll();
-          await resolveCombat(p, bestT, { isRanged: false });
-        } else {
-          const reach = getReachableAreas(p.area, steps);
-          if (reach.length > 0) {
-            const best = reach.sort((a, b) => evalArea(p, b) - evalArea(p, a))[0];
-            if (evalArea(p, best) > evalArea(p, p.area) + 0.5) {
-              moveEntity(p, best);
-              addLog(`${p.name}が奇襲移動で「${AREA_MAP[best].name}」へ。`);
-            }
-          }
-        }
-      } else if (d === 6) {
-        if (p.hand.length < 2) {
-          const card = drawNpCard();
-          if (card) {
-            p.hand.push(card);
-            addLog(`${p.name}が宝具を探索。`);
-          }
+      });
+      if (bestT && p.hp >= 2) {
+        if (bestA !== p.area) moveEntity(p, bestA);
+        p.attackedThisTurn = true;
+        addLog(`${p.name}が${bestT.name}へ奇襲！`, 'combat');
+        renderAll();
+        await resolveCombat(p, bestT, { isRanged: false });
+      } else if (bestArea) {
+        moveEntity(p, bestArea);
+        addLog(`${p.name}が奇襲（通常移動）で「${AREA_MAP[bestArea].name}」へ。`);
+      }
+    } else {
+      if (p.hand.length < 2) {
+        const card = drawNpCard();
+        if (card) {
+          p.hand.push(card);
+          addLog(`${p.name}が宝具を探索。`);
         }
       }
-      renderAll();
     }
+    renderAll();
   }
 
   function evalArea(p, areaId) {
@@ -2117,7 +2213,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 10. 戦闘解決エンジン（全特性・全10宝具・必殺の魔槍新案対応）
+  // 10. 戦闘解決エンジン
   // =========================================================================
 
   async function resolveCombat(atk, def, opts) {
@@ -2181,7 +2277,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const atkSk = !defUbw;
     const defSk = !atkUbw;
 
-    // 戦闘開始前直接ダメージ宝具（万雷の雨・天地乖離す開闢）
     const applyPreCombatNp = async (user, np, oppNp) => {
       if (!np || !user.alive) return;
       if (np.id === 'thunder') {
@@ -2231,7 +2326,6 @@ document.addEventListener('DOMContentLoaded', () => {
       let d = me.servant.dice;
       if (isAtk && opts.isRanged) d -= 1;
       if (burst) d += 1;
-      // 魔術使い：敵が魔力放出または宝具を使用した戦闘時、自身の戦闘D+1
       if (!me.isNpc && me.master.id === 'spellcaster' && (oppDecl.manaBurst || Boolean(oppDecl.np))) {
         d += 1;
         logs.push(`${me.name}（魔術使い）の特性発動：戦闘D+1！`);
@@ -2242,7 +2336,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isAtk && me.servant.id === 'assassin' && opp.hp < opp.maxHp) d += 1;
       }
       if (np) {
-        if (np.id === 'spear') d += 1; // 必殺の魔槍（新案：戦闘D+1）
+        if (np.id === 'spear') d += 1;
         if (np.id === 'charge' || np.id === 'siege' || np.id === 'ubw') d += 2;
         if (np.id === 'light') d += 3;
         if (np.id === 'ionioi') d += Math.min(5, G.day);
@@ -2258,7 +2352,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let atkCsUsed = false, defCsUsed = false;
     let atkBonusHits = 0, defBonusHits = 0;
 
-    // CPUの戦闘時令呪判断（敗北しそうな接戦で1回使用）
     if (!atk.isHuman && !atk.isNpc && atk.commandSpells > 0 && !opts.isRanged) {
       const aH0 = atkRolls.filter(r => r >= 4).length;
       const dH0 = defRolls.filter(r => r >= 4).length;
@@ -2313,7 +2406,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const atkIgnores = atkEffNp && atkEffNp.id === 'ionioi';
     const defIgnores = defEffNp && defEffNp.id === 'ionioi';
 
-    // ランサー【矢避けの加護】：攻撃側、または相手D＞自身Dで相手ヒット-1（重複せず最大-1）
     if (!atk.isNpc && atk.servant.id === 'lancer' && atkSk && !opts.isRanged && !defIgnores) {
       defHits = Math.max(0, defHits - 1);
       logs.push(`ランサー【矢避けの加護】で${def.name}のヒット数-1！`);
@@ -2359,7 +2451,6 @@ document.addEventListener('DOMContentLoaded', () => {
             logs.push(`${loser.name}が魔力防御！（→${dmg}ダメ）`);
           }
         }
-        // 必殺の魔槍（新案：勝利時に確定1ダメージを追加・軽減無視）
         const spearBonus = (winNp && winNp.id === 'spear') ? 1 : 0;
         const totalDmg = dmg + spearBonus;
 
@@ -2389,7 +2480,6 @@ document.addEventListener('DOMContentLoaded', () => {
       logs.push(`引き分け（${atkHits}対${defHits}）。`);
     }
 
-    // 疾風の突撃（戦闘後、隣接エリアへ移動可能）
     for (const pair of [[atk, atkEffNp], [def, defEffNp]]) {
       const u = pair[0], np = pair[1];
       if (u.hp > 0 && np && np.id === 'charge') {
@@ -2422,20 +2512,20 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!canBurst) burst = false;
 
         openModal(`
-          <div style="font-size:0.74rem;color:#f3dc9b;font-weight:700;margin-bottom:4px;">${isAtk ? (isRanged ? '狙撃' : '攻撃側') : '防御側'}：同時宣言</div>
+          <div style="font-size:0.74rem;color:#fbbf24;font-weight:700;margin-bottom:4px;">${isAtk ? (isRanged ? '狙撃' : '攻撃側') : '防御側'}：同時宣言</div>
           <h3 class="serif" style="font-size:1rem;color:#fef3c7;margin-bottom:10px;">
             ${me.name}（${me.servant.name} HP${me.hp}/魔${totalMana(me)}） vs ${opp.name}（${opp.servant.name} HP${opp.hp}/D${opp.servant.dice}）
           </h3>
           <div style="margin-bottom:10px;">
-            <div style="font-size:0.74rem;color:var(--text-sub);margin-bottom:6px;">使用する宝具（任意）</div>
+            <div style="font-size:0.74rem;color:var(--text-sub);margin-bottom:6px;">使用する宝具（任意・タップで選択）</div>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;">
               ${me.hand.length === 0 ? '<div style="font-size:0.76rem;color:var(--text-sub);">手札なし</div>' : me.hand.map(c => {
                 const ok = canPayNpCost(me, c);
                 return `
                   <button type="button" data-sel-np="${c.uid}" ${!ok ? 'disabled' : ''} class="np-card ${selUid === c.uid ? 'selected' : ''}">
-                    <div style="display:flex;justify-content:space-between;"><strong style="color:#fef3c7;font-size:0.8rem;">${c.name}</strong><span style="font-size:0.68rem;color:#f3dc9b;">コスト${c.cost}</span></div>
-                    <div style="font-size:0.66rem;color:#7dd3fc;">${c.type}</div>
-                    <div style="font-size:0.7rem;color:#cbd5e1;margin-top:2px;">${c.desc}</div>
+                    <div style="display:flex;justify-content:space-between;"><strong class="np-title" style="font-size:0.8rem;">${c.name}</strong><span class="np-cost" style="font-size:0.68rem;">コスト${c.cost}</span></div>
+                    <div class="np-type" style="font-size:0.66rem;">${c.type}</div>
+                    <div class="np-desc" style="font-size:0.7rem;margin-top:2px;">${c.desc}</div>
                   </button>
                 `;
               }).join('')}
@@ -2498,7 +2588,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function showDiceModal(atk, def, aRolls, dRolls, aBonus, dBonus, logs, canCs) {
     return new Promise(resolve => {
-      const drawDice = (arr) => arr.map(r => `<span class="die-box ${r >= 4 ? 'hit' : 'miss'}">${r}</span>`).join('');
+      const drawDice = (arr) => arr.map(r => `<span class="die-box ${r >= 4 ? 'hit' : 'miss'}" style="width:40px;height:40px;font-size:1.1rem;">${r}</span>`).join('');
       const aH = aRolls.filter(r => r >= 4).length + aBonus;
       const dH = dRolls.filter(r => r >= 4).length + dBonus;
       openModal(`
@@ -2627,14 +2717,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     openModal(`
       <div style="text-align:center;margin-bottom:14px;">
-        <div style="font-size:0.72rem;color:#dfb961;letter-spacing:0.15em;">HOLY GRAIL WAR FINISHED</div>
+        <div style="font-size:0.72rem;color:#fbbf24;letter-spacing:0.15em;">HOLY GRAIL WAR FINISHED</div>
         <h2 class="serif" style="font-size:1.35rem;color:#fef3c7;margin-top:4px;">勝者：${winner.name}（${winner.servant.name} × ${winner.master.name}）</h2>
         <p style="font-size:0.8rem;color:#cbd5e1;margin-top:4px;">${reason}</p>
         <div style="font-size:0.72rem;color:#6ee7b7;margin-top:6px;">✓ 戦績を自動保存しました</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;">
         ${ranked.map((p, i) => `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:0.78rem;border:1px solid ${i === 0 ? '#fde68a' : 'rgba(148,163,184,0.2)'};background:${i === 0 ? 'rgba(223,185,97,0.18)' : '#091125'};">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:0.78rem;border:1px solid ${i === 0 ? '#fde68a' : 'rgba(148,163,184,0.2)'};background:${i === 0 ? 'rgba(245,158,11,0.2)' : '#091125'};">
             <span><strong style="color:#f3dc9b;margin-right:6px;">${i + 1}位</strong>${p.name}（${p.servant.name}/${p.master.name}）</span>
             <span><strong style="color:#fef3c7;">臨界${p.criticality}</strong> <span style="color:var(--text-sub);font-size:0.7rem;">撃破:${p.kills} HP:${p.hp}</span></span>
           </div>
